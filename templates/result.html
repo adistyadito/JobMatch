@@ -1,0 +1,128 @@
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+
+    <title>Result</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  </head>
+  <body>
+    <div class="relative flex size-full min-h-screen flex-col bg-slate-50 group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
+      <div class="layout-container flex h-full grow flex-col">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e9edf1] px-10 py-3">
+          <div class="flex items-center gap-4 text-[#101519]">
+            <div class="size-4">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </div>
+            <h2 class="text-[#101519] text-lg font-bold leading-tight tracking-[-0.015em]">JobMatch</h2>
+          </div>
+          <div class="flex flex-1 justify-end gap-8">
+            <div class="flex items-center gap-9">
+              <a class="text-[#101519] text-sm font-medium leading-normal" href="{{ url_for('index') }}">Home</a>
+            </div>
+          </div>
+        </header>
+        <div class="px-40 flex flex-1 justify-center py-5">
+          <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+            <div class="flex flex-wrap justify-between gap-3 p-4">
+              <div class="flex min-w-72 flex-col gap-3">
+                <p class="text-[#0d151c] tracking-light text-[32px] font-bold leading-tight">Job Matching Results</p>
+                <p class="text-[#49749c] text-sm font-normal leading-normal">
+                  Based on your skills and experience, here are the top 5 job titles that may be a good fit for you.
+                </p>
+              </div>
+            </div>
+            {% if recommendations %}
+              {% for rec in recommendations %}
+                {% set percent = (rec.similarity_score * 100) | round(0) %}
+                {% if percent >= 80 %}
+                  {% if percent >= 95 %}
+                    {% set bar_color = "#0061ff" %}
+                  {% elif percent >= 90 %}
+                    {% set bar_color = "#146bfa" %}
+                  {% elif percent >= 85 %}
+                    {% set bar_color = "#3682ff" %}
+                  {% else %}
+                    {% set bar_color = "#4387f7" %}
+                  {% endif %}
+                {% elif percent >= 60 %}
+                  {% if percent >= 75 %}
+                    {% set bar_color = "#5998ff" %}
+                  {% elif percent >= 70 %}
+                    {% set bar_color = "#6ba3ff" %}
+                  {% elif percent >= 65 %}
+                    {% set bar_color = "#82b1ff" %}
+                  {% else %}
+                    {% set bar_color = "#8cb5fa" %}
+                  {% endif %}
+                {% elif percent >= 40 %}
+                  {% set bar_color = "#60a5fa" %}
+                {% else %}
+                  {% set bar_color = "#bae6fd" %}
+                {% endif %}
+                <div class="flex flex-col gap-3 p-4">
+                  <div class="flex gap-6 justify-between items-center">
+                    <p class="text-[#0d151c] text-base font-medium leading-normal">{{ rec.position_title }}</p>
+                  </div>
+                  <div class="relative w-full rounded-full bg-[#cedce8] h-6 overflow-hidden">
+                    <div
+                      class="h-6 rounded-full flex items-center justify-center transition-all duration-300"
+                      style="width: {{ percent }}%; background: {{ bar_color }};"
+                    >
+                      <span class="w-full text-center text-white font-bold text-base drop-shadow-sm">{{ percent }}%</span>
+                    </div>
+                  </div>
+                  <p class="text-[#49749c] text-sm font-normal leading-normal">
+                    {% if percent >= 80 %}Strong match
+                    {% elif percent >= 60 %}Good match
+                    {% elif percent >= 40 %}Moderate match
+                    {% else %}Potential match
+                    {% endif %}
+                  </p>
+                </div>
+              {% endfor %}
+            {% else %}
+              <div class="flex flex-col gap-3 p-4">
+                <p class="text-[#0d151c] text-base font-medium leading-normal">No suitable jobs found.</p>
+              </div>
+            {% endif %}
+            <h2 class="text-[#0d151c] text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Skill-Job Network</h2>
+            <div class="flex px-4 py-3">
+              <!-- Pyvis HTML graph visualisasi -->
+              <div class="w-full">
+                {{ html_graph|safe }}
+              </div>
+            </div>
+            <div class="flex px-4 py-3 justify-center">
+              <form action="{{ url_for('upload_page') }}" method="get">
+                <button
+                  type="submit"
+                  class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-[#0b80ee] text-slate-50 text-sm font-bold leading-normal tracking-[0.015em]"
+                >
+                  <span class="truncate">Analyze other CV</span>
+                </button>
+              </form>
+            </div>
+            <div class="flex px-4 pb-8 justify-center">
+              <div class="text-xs text-gray-500 bg-gray-100 rounded px-4 py-2 text-center max-w-xl">
+                This content was generated by a <b> Large Language Model (LLM) </b> and requires further verification by a subject-matter expert to ensure accuracy and validity.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

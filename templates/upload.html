@@ -1,0 +1,206 @@
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+
+    <title>Upload Page</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  </head>
+  <body>
+    <div class="relative flex size-full min-h-screen flex-col bg-slate-50 group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
+      <div class="layout-container flex h-full grow flex-col">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e9edf1] px-10 py-3">
+          <div class="flex items-center gap-4 text-[#101519]">
+            <div class="size-4">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </div>
+            <h2 class="text-[#101519] text-lg font-bold leading-tight tracking-[-0.015em]">JobMatch</h2>
+          </div>
+          <div class="flex flex-1 justify-end gap-8">
+            <div class="flex items-center gap-9">
+                <a class="text-[#101519] text-sm font-medium leading-normal" href="{{ url_for('index') }}">Home</a>
+            </div>
+          </div>
+        </header>
+        <div class="px-40 flex flex-1 justify-center py-5">
+          <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+            <h2 class="text-[#0d151c] tracking-light text-[28px] font-bold leading-tight px-4 text-center pb-3 pt-5">Upload your CV</h2>
+            <p class="text-[#0d151c] text-base font-normal leading-normal pb-3 pt-1 px-4 text-center">
+              Drag and drop your existing CV or browse files to upload.
+            </p>
+            <div class="flex flex-col p-4">
+              <form id="cv-upload-form" action="{{ url_for('upload_file') }}" method="POST" enctype="multipart/form-data">
+                <div id="drop-area" class="flex flex-col items-center gap-6 rounded-xl border-2 border-dashed border-[#cedce8] px-6 py-14 transition-colors">
+                  <div class="flex max-w-[480px] flex-col items-center gap-2">
+                    <p class="text-[#0d151c] text-lg font-bold leading-tight tracking-[-0.015em] max-w-[480px] text-center">Drag and drop your CV here</p>
+                    <p class="text-[#0d151c] text-sm font-normal leading-normal max-w-[480px] text-center">Or</p>
+                  </div>
+                  <input id="cv-file-input" name="cv_file" type="file" accept=".pdf,.doc,.docx" class="hidden" />
+                  <button
+                    type="button"
+                    id="browse-btn"
+                    class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-[#e7edf4] text-[#0d151c] text-sm font-bold leading-normal tracking-[0.015em] transition-colors duration-200 hover:bg-[#d1e6fa]"
+                  >
+                    <span class="truncate">Browse Files</span>
+                  </button>
+                  <div id="file-name" class="text-[#0d151c] text-sm mt-2"></div>
+                  <!-- Tombol Begin CV Extraction, hidden by default -->
+                  <button
+                    type="submit"
+                    id="begin-extract-btn"
+                    class="flex min-w-[180px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 bg-[#0c7ff2] text-slate-50 text-base font-bold leading-normal tracking-[0.015em] mt-6 transition-colors duration-200 hover:bg-[#0a5dc9]"
+                    style="display:none"
+                  >
+                    <span class="truncate">Begin CV Extraction</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+            <h3 class="text-[#0d151c] text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">💡 Tip</h3>
+            <p class="text-[#0d151c] text-base font-normal leading-normal pb-3 pt-1 px-4">
+                Please upload an
+            <a href="https://glints.com/id/lowongan/cv-ats-friendly/" target="_blank" rel="noopener"
+               class="text-[#1877f2] no-underline cursor-pointer"
+>
+  ATS-friendly CV
+</a>
+(no complex tables, columns, or graphics) for optimal extraction and accurate recommendations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Progress overlay -->
+    <div id="progress-overlay" style="display:none"
+      class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+      <div class="bg-white rounded-xl shadow-lg p-8 flex flex-col items-center gap-4 min-w-[220px]">
+        <div class="load-3">
+          <div class="line"></div>
+          <div class="line"></div>
+          <div class="line"></div>
+        </div>
+        <div id="progress-text" class="text-[#0d151c] text-base font-medium text-center">Uploading CV...</div>
+      </div>
+    </div>
+    <style>
+      .load-3 {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        height: 40px;
+        justify-content: center;
+        margin-bottom: 8px;
+      }
+      .load-3 .line {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 12px;
+        background-color: #3b82f6;
+        margin: 0 2px;
+      }
+      .load-3 .line:nth-child(1) {
+        animation: loadingC 0.6s 0.1s linear infinite;
+      }
+      .load-3 .line:nth-child(2) {
+        animation: loadingC 0.6s 0.2s linear infinite;
+      }
+      .load-3 .line:nth-child(3) {
+        animation: loadingC 0.6s 0.3s linear infinite;
+      }
+      @keyframes loadingC {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(15px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+    </style>
+    <script>
+      const dropArea = document.getElementById('drop-area');
+      const fileInput = document.getElementById('cv-file-input');
+      const browseBtn = document.getElementById('browse-btn');
+      const fileName = document.getElementById('file-name');
+      const beginExtractBtn = document.getElementById('begin-extract-btn');
+      const form = document.getElementById('cv-upload-form');
+      const progressOverlay = document.getElementById('progress-overlay');
+      const progressBar = document.getElementById('progress-bar');
+      const progressText = document.getElementById('progress-text');
+
+      // Browse button triggers file input
+      browseBtn.addEventListener('click', () => fileInput.click());
+
+      // Show selected file name and show Begin Extraction button
+      function handleFileChange() {
+        if (fileInput.files.length) {
+          fileName.textContent = fileInput.files[0].name;
+          beginExtractBtn.style.display = "flex";
+        } else {
+          fileName.textContent = "";
+          beginExtractBtn.style.display = "none";
+        }
+      }
+      fileInput.addEventListener('change', handleFileChange);
+
+      // Drag & drop events
+      dropArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropArea.classList.add('bg-blue-50');
+      });
+      dropArea.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        dropArea.classList.remove('bg-blue-50');
+      });
+      dropArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropArea.classList.remove('bg-blue-50');
+        if (e.dataTransfer.files.length) {
+          fileInput.files = e.dataTransfer.files;
+          handleFileChange();
+        }
+      });
+
+      // Progress bar animasi lebih smooth
+      form.addEventListener('submit', function(e) {
+        progressOverlay.style.display = "flex";
+        progressBar.style.width = "0%";
+        progressText.textContent = "Uploading CV...";
+
+        let progress = 0;
+        const steps = [
+          { percent: 40, text: "Uploading CV..." },
+          { percent: 70, text: "Extracting skills..." },
+          { percent: 100, text: "Finishing up..." }
+        ];
+        let step = 0;
+
+        function animateStep() {
+          if (step < steps.length) {
+            progressBar.style.width = steps[step].percent + "%";
+            progressText.textContent = steps[step].text;
+            step++;
+            setTimeout(animateStep, 900);
+          }
+        }
+        animateStep();
+        // Setelah ini, biarkan proses Flask berjalan
+      });
+    </script>
+  </body>
+</html>

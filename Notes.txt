@@ -1,0 +1,1 @@
+Deployed version in this link: jobsuitability.streamlit.app

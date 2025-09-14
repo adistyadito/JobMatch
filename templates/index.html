@@ -1,0 +1,133 @@
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Manrope%3Awght%40400%3B500%3B700%3B800&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+
+    <title>Homepage</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  </head>
+  <body>
+    <div class="relative flex size-full min-h-screen flex-col bg-gray-50 group/design-root overflow-x-hidden" style='font-family: Manrope, "Noto Sans", sans-serif;'>
+      <div class="layout-container flex h-full grow flex-col">
+        <!-- Spacer atas sebelum header -->
+        
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e9edf1] px-10 py-3">
+          <div class="flex items-center gap-4 text-[#101519]">
+            <div class="size-4">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </div>
+            <h2 class="text-[#101519] text-lg font-bold leading-tight tracking-[-0.015em]">JobMatch</h2>
+          </div>
+          <div class="flex flex-1 justify-end gap-8">
+            <div class="flex items-center gap-9">
+              <a class="text-[#101519] text-sm font-medium leading-normal" href="#">Home</a>
+                <a class="text-[#101519] text-sm font-medium leading-normal" href="{{ url_for('upload_page') }}">Upload</a>
+            </div>
+          </div>
+        </header>
+        <div class="py-4 md:h-8"></div>
+        <div class="relative px-40 flex flex-1 justify-center py-10 md:py-16">
+          <!-- Blue shadow background, sedikit lebih besar -->
+          <div class="absolute left-1/2 -translate-x-1/2 top-0 w-[96%] max-w-[900px] h-[96%] rounded-3xl blur-2xl bg-blue-200 opacity-60 z-0 mb-12 pointer-events-none"></div>
+          <!-- Main content with relative z-index -->
+          <div class="layout-content-container flex flex-col max-w-[960px] flex-1 relative z-10">
+            <div class="@container">
+              <div class="flex flex-col gap-10 px-8 py-14 md:gap-16 md:flex-row items-center">
+                <div class="w-full min-w-[240px] md:min-w-[400px] md:w-1/2 flex justify-center items-center">
+                  <img
+                    src="{{ url_for('static', filename='img/image1.png') }}"
+                    alt="Upload CV"
+                    class="max-w-md w-full h-auto object-contain"
+                  />
+                </div>
+                <div class="flex flex-col gap-8 w-full md:min-w-[400px] md:w-1/2 md:justify-center">
+                  <div class="flex flex-col gap-4 text-left">
+                    <h1
+                      class="text-[#101519] text-4xl font-black leading-tight tracking-[-0.033em] md:text-6xl md:font-black md:leading-tight md:tracking-[-0.033em]"
+                    >
+                      JobMatch
+                    </h1>
+                    <h2 class="text-[#101519] text-lg font-normal leading-normal md:text-2xl">
+                      Get instant feedback on your job suitability. Our advanced system analyzes your CV to match you with the best opportunities.
+                    </h2>
+                  </div>
+                  <button
+                    class="flex min-w-[120px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-14 px-8 md:h-16 md:px-10 bg-[#0c7ff2] text-white text-lg font-bold leading-normal tracking-[0.015em] transition-colors duration-200 hover:bg-[#0a5dc9]"
+                    onclick="window.location.href='{{ url_for('upload_page') }}';"
+                  >
+                    <span class="truncate">Upload CV</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Spacer antara Upload CV dan Our Team -->
+        <div class="py-14 md:py-10"></div>
+        <h2 class="text-[#101519] text-3xl font-extrabold leading-tight tracking-[-0.02em] px-4 pb-1 pt-3">Our Team</h2>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-2 p-2">
+          <div class="flex flex-col gap-3 pb-3">
+            <div
+              class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl shadow-xl"
+              style='background-image: url("{{ url_for('static', filename='img/hafizh.jpg') }}");'
+            ></div>
+            <div>
+              <p class="text-[#101519] text-base font-medium leading-normal">Hafizh Putra A</p>
+              <p class="text-[#58748d] text-sm font-normal leading-normal">1305220049</p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3 pb-3">
+            <div
+              class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl shadow-xl"
+              style='background-image: url("{{ url_for('static', filename='img/Dito.png') }}");'
+            ></div>
+            <div>
+              <p class="text-[#101519] text-base font-medium leading-normal">Dito Adistya W</p>
+              <p class="text-[#58748d] text-sm font-normal leading-normal">1305220048</p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3 pb-3">
+            <div
+              class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl shadow-xl"
+              style='background-image: url("{{ url_for('static', filename='img/cesa.jpg') }}");'
+            ></div>
+            <div>
+              <p class="text-[#101519] text-base font-medium leading-normal">Chesa Sagara R</p>
+              <p class="text-[#58748d] text-sm font-normal leading-normal">1305220045</p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3 pb-3">
+            <div
+              class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl shadow-xl"
+              style='background-image: url("{{ url_for('static', filename='img/devana.jpg') }}");'
+            ></div>
+            <div>
+              <p class="text-[#101519] text-base font-medium leading-normal">Devana Handaru R</p>
+              <p class="text-[#58748d] text-sm font-normal leading-normal">1305220044</p>
+            </div>
+          </div>
+        </div>
+        <footer class="flex justify-center">
+          <div class="flex max-w-[960px] flex-1 flex-col">
+            <footer class="flex flex-col gap-6 px-5 py-10 text-center @container">
+              <div class="py-8"></div>
+              <p class="text-[#57758e] text-base font-normal leading-normal">@2025 JobMatch</p>
+            </footer>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
